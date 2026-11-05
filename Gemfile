@@ -6,6 +6,6 @@ gemspec
 
 # Railties is a host-app dependency at runtime, but the test suite boots a real
 # minimal Rails application to prove the Railtie wires itself up correctly.
-gem "railties", ">= 6.1"
-gem "actionpack", ">= 6.1"
+gem "railties", ">= 8.1.4.1"
+gem "actionpack", ">= 8.1.4.1"
 gem "rack-test"
