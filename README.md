@@ -208,3 +208,17 @@ bin/test
 ## License
 
 MIT
+
+## Process feedback
+
+With core gem 1.5 or later, set `REWINDREWIND_API_KEY` and `REWINDREWIND_PROJECT_ID` on the server, or set `config.admin_key` and `config.project_id`.
+
+```ruby
+identity = { output_kind: "sprite_sheet", output_id: job.id.to_s, identity_id: user.id.to_s }
+receipt = RewindRewind.submit_feedback(**identity, rating: "positive",
+  provenance: { output_produced_at: job.completed_at.iso8601 },
+  expected_revision: 0, idempotency_key: "#{job.id}:#{user.id}:1")
+current = RewindRewind.current_feedback(**identity)
+```
+
+Wait for the receipt before confirming a save. After a transport error, retry the same payload with the same idempotency key. Use `output_id:identity_id:revision` for each intended change. On a revision conflict, read the current answer before amending.
